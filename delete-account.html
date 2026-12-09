@@ -6,38 +6,5 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Mother: Pregnancy Tracker","url":"https://mother-pregnancytracker.github.io/"}</script>
 </head><body><a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header"><div class="header-inner"><a class="brand" href="index.html" aria-label="Mother: Pregnancy Tracker home"><img src="assets/mother-icon.webp" alt="" width="58" height="55"><span>Mother<small>PREGNANCY TRACKER</small></span></a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation"><span></span><span></span><span></span></button><nav id="primary-navigation" class="site-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="features.html">Features</a><a href="baby-development.html">Baby development</a><a href="health.html">Health & wellness</a><a href="premium.html">Free & Premium</a><a href="faq.html">FAQs</a><a href="support.html">Support</a></nav></div></header>
-<main id="main"><section class="page-hero legal-hero"><span class="eyebrow">Account help</span><h1>Account deletion</h1><p>Current status and a safe contact route.</p></section><section class="legal-status"><div class="status-icon" aria-hidden="true">i</div><div><h2>Deletion is not currently available in the app</h2><p>Account-deletion execution is disabled. Contact <a href="mailto:mother.pregnancytracker@gmail.com">mother.pregnancytracker@gmail.com</a> to ask about a request. An inquiry or email does not mean a deletion request has been accepted or completed. We will not ask you to send your password, verification code or medical records.</p><p>No completion timeline is promised on this page. Store subscriptions, if any, must be managed separately through the applicable store.</p></div></section><section id="callback-test-result" class="section-block" hidden aria-live="polite"></section></main>
-<footer class="site-footer"><div class="footer-inner"><a class="footer-brand" href="index.html"><img src="assets/mother-icon.webp" alt="" width="46" height="43"><span>Mother: Pregnancy Tracker</span></a><p class="footer-note">An informational pregnancy companion. Not a medical provider or emergency service.</p><div class="footer-links"><a href="terms.html">Terms of Use</a><a href="privacy.html">Health Privacy</a><a href="delete-account.html">Account deletion</a><a href="refund.html">Refund &amp; cancellation</a><a href="support.html">Support</a></div><p class="copyright">© 2026 Mother: Pregnancy Tracker</p></div></footer><script>
-(() => {
- const box=document.getElementById('callback-test-result');
- const params=new URLSearchParams(location.hash.startsWith('#')?location.hash.slice(1):location.hash);
- let token=params.get('access_token');
- if(params.get('type')!=='magiclink'||!token||!box)return;
- history.replaceState(null,document.title,location.pathname+location.search);
- box.hidden=false;
- box.textContent='Verifying the temporary sign-in callback…';
- const base='https://nilvxwqeeyibdegnkvpb.supabase.co';
- const headers={apikey:'sb_publishable_Z7IHBD494XIGQgK9GplHPQ_Vs7dDjfh',Authorization:'Bearer '+token};
- (async()=>{
-  try{
-   const identityResponse=await fetch(base+'/auth/v1/user',{method:'GET',headers,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});
-   const identity=identityResponse.ok?await identityResponse.json():null;
-   if(!identity||typeof identity.id!=='string'||typeof identity.email!=='string'){
-    token=''; headers.Authorization='';
-    box.textContent='The sign-in callback could not verify an account. No deletion request was submitted.';
-    return;
-   }
-   const logoutResponse=await fetch(base+'/auth/v1/logout?scope=local',{method:'POST',headers,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});
-   token=''; headers.Authorization='';
-   if(!logoutResponse.ok){
-    box.textContent='Identity verified for '+identity.email+' (account ID '+identity.id+'), but temporary-session sign-out could not be confirmed. No deletion request was submitted.';
-    return;
-   }
-   box.textContent='Temporary sign-in callback verified for '+identity.email+' (account ID '+identity.id+'). This browser session was signed out. No deletion request was submitted.';
-  }catch(_){
-   token=''; headers.Authorization='';
-   box.textContent='The sign-in callback could not be completed. No deletion request was submitted.';
-  }
- })();
-})();
-</script></body></html>
+<main id="main"><section class="page-hero legal-hero"><span class="eyebrow">Account help</span><h1>Account deletion</h1><p>Current status and a safe contact route.</p></section><section class="legal-status"><div class="status-icon" aria-hidden="true">i</div><div><h2>Deletion is not currently available in the app</h2><p>Account-deletion execution is disabled. Contact <a href="mailto:mother.pregnancytracker@gmail.com">mother.pregnancytracker@gmail.com</a> to ask about a request. An inquiry or email does not mean a deletion request has been accepted or completed. We will not ask you to send your password, verification code or medical records.</p><p>No completion timeline is promised on this page. Store subscriptions, if any, must be managed separately through the applicable store.</p></div></section></main>
+<footer class="site-footer"><div class="footer-inner"><a class="footer-brand" href="index.html"><img src="assets/mother-icon.webp" alt="" width="46" height="43"><span>Mother: Pregnancy Tracker</span></a><p class="footer-note">An informational pregnancy companion. Not a medical provider or emergency service.</p><div class="footer-links"><a href="terms.html">Terms of Use</a><a href="privacy.html">Health Privacy</a><a href="delete-account.html">Account deletion</a><a href="refund.html">Refund &amp; cancellation</a><a href="support.html">Support</a></div><p class="copyright">© 2026 Mother: Pregnancy Tracker</p></div></footer></body></html>
